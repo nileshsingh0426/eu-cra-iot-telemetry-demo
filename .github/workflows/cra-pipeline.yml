@@ -23,10 +23,14 @@ jobs:
           format: cyclonedx-json
           output-file: sbom.cdx.json
 
-      - name: Install Grype & Scan SBOM for Vulnerabilities
-        run: |
-          curl -sSfL https://githubusercontent.com | sh -s -- -b /usr/local/bin
-          grype sbom:./sbom.cdx.json -o sarif --file results.sarif
+      - name: Scan SBOM for Known Vulnerabilities
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: sbom
+          input: sbom.cdx.json
+          format: sarif
+          output: results.sarif
+          severity: HIGH,CRITICAL
 
       - name: Upload Vulnerability Report to GitHub Security
         uses: github/codeql-action/upload-sarif@v4
