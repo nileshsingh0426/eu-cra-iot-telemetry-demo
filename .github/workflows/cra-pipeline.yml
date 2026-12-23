@@ -28,13 +28,15 @@ jobs:
         id: scan
         with:
           sbom: sbom.cdx.json
+          output-format: sarif
+          output-file: results.sarif
           fail-build: false
           severity-cutoff: high
 
       - name: Upload Vulnerability Report to GitHub Security
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: ${{ steps.scan.outputs.sarif }}
+          sarif_file: results.sarif
 
       - name: Attach SBOM to Release
         if: github.event_name == 'release'
