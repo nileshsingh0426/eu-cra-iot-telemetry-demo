@@ -45,7 +45,7 @@ A reference implementation of a connected-device telemetry microservice built wi
    ```
 3. **Test the health endpoint:**
    ```bash
-   curl http://127.0.0
+   curl http://localhost:8000/health
    ```
 
 ---
@@ -61,7 +61,8 @@ Download both `sbom.cdx.json` and `sbom.cdx.json.bundle` from the latest release
 ```bash
 cosign verify-blob \
   --bundle sbom.cdx.json.bundle \
-  --certificate-identity-regexp="https://github.com.*" \
-  --certificate-oidc-issuer="https://githubusercontent.com" \
+  --certificate-identity-regexp="nileshsingh0426/eu-cra-iot-telemetry-demo" \
+  --certificate-oidc-issuer-regexp="token\.actions\.githubusercontent\.com" \
   sbom.cdx.json
+
 ```
