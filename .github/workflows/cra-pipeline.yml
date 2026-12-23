@@ -43,18 +43,24 @@ jobs:
       - name: Install Sigstore Cosign
         uses: sigstore/cosign-installer@v3.7.0
 
-      - name: Sign SBOM Keylessly with Cosign
+      - name: Sign SBOM & VEX Keylessly with Cosign
         env:
           COSIGN_YES: "true"
         run: |
           cosign sign-blob \
             --bundle sbom.cdx.json.bundle \
             sbom.cdx.json
+          cosign sign-blob \
+            --bundle vex.openvex.json.bundle \
+            vex.openvex.json
 
-      - name: Attach Signed SBOM Artifacts to Release
+      - name: Attach Signed Compliance Artifacts to Release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
           files: |
             sbom.cdx.json
             sbom.cdx.json.bundle
+            vex.openvex.json
+            vex.openvex.json.bundle
+
