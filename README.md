@@ -16,6 +16,8 @@ A reference implementation of a connected-device telemetry microservice built wi
 | **Vulnerability Identification & Remediation** *(Annex I, Part I & II)* | Continuous dependency and filesystem CVE scanning with **SARIF** results uploaded directly to **GitHub Code Scanning**. |
 | **Automated Dependency Hygiene** | **Dependabot** monitors `requirements.txt` and GitHub Actions workflows, automatically opening pull requests for security patches. |
 | **Coordinated Vulnerability Disclosure (CVD)** *(Article 14 & Annex I)* | Public [`SECURITY.md`](./SECURITY.md) policy with defined support periods, SLA timelines, and **GitHub Private Vulnerability Reporting** enabled. |
+| **Exploitability Triage (VEX)** *(Annex I, Part II)* | Machine-readable **OpenVEX** statement ([`vex.openvex.json`](./vex.openvex.json)), cryptographically signed with Cosign, documenting non-exploitable CVEs (`not_affected`) to reduce false-positive alert fatigue. |
+
 
 ---
 
@@ -28,6 +30,7 @@ A reference implementation of a connected-device telemetry microservice built wi
 ├── app.py                     # FastAPI IoT sensor telemetry service
 ├── requirements.txt           # Pinned Python dependencies tracked in the SBOM
 ├── SECURITY.md                # Coordinated Vulnerability Disclosure (CVD) policy & support window
+├── vex.openvex.json           # OpenVEX vulnerability exploitability triage document
 └── README.md                  # Architecture & EU CRA compliance mapping
 ```
 
