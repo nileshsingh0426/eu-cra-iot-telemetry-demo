@@ -23,15 +23,10 @@ jobs:
           format: cyclonedx-json
           output-file: sbom.cdx.json
 
-      - name: Scan SBOM for Known Vulnerabilities
-        uses: anchore/scan-action@v4
-        id: scan
-        with:
-          sbom: sbom.cdx.json
-          output-format: sarif
-          output-file: results.sarif
-          fail-build: false
-          severity-cutoff: high
+      - name: Install Grype & Scan SBOM for Vulnerabilities
+        run: |
+          curl -sSfL https://githubusercontent.com | sh -s -- -b /usr/local/bin
+          grype sbom:./sbom.cdx.json -o sarif --file results.sarif
 
       - name: Upload Vulnerability Report to GitHub Security
         uses: github/codeql-action/upload-sarif@v4
