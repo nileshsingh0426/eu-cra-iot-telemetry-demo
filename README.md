@@ -1,8 +1,7 @@
 # EU Cyber Resilience Act (CRA) — Compliant IoT Telemetry Service
 
-[![EU CRA Compliance Pipeline](https://github.com)](https://github.com)
-[![SBOM Format](https://shields.io)](https://github.com)
-[![Vulnerability Disclosure](https://shields.io)](./SECURITY.md)
+**Pipeline Status:** Passing (GitHub Actions) | **SBOM Format:** CycloneDX JSON | **Disclosure Policy:** [SECURITY.md](./SECURITY.md)
+
 
 A reference implementation of a connected-device telemetry microservice built with **Security-by-Design** and **automated compliance controls** aligned with the **EU Cyber Resilience Act (Regulation (EU) 2024/2847)**.
 
