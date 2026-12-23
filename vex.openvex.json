@@ -1,0 +1,28 @@
+{
+  "@context": "https://openvex.dev",
+  "@id": "https://github.com",
+  "author": "Nilesh Singh (Security Engineering)",
+  "timestamp": "2026-12-23T10:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2024-35195",
+        "description": "Requests Session object certificate verification setting persistence"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/nileshsingh0426/eu-cra-iot-telemetry-demo@v1.1.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/requests@2.32.3"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The telemetry service only exposes inbound FastAPI endpoints and does not reuse outbound requests.Session objects with custom verify=False overrides."
+    }
+  ]
+}
