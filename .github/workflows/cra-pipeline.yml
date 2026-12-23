@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   security-events: write
+  id-token: write
 
 jobs:
   sbom-and-vuln-scan:
@@ -39,8 +40,21 @@ jobs:
         with:
           sarif_file: results.sarif
 
-      - name: Attach SBOM to Release
+      - name: Install Sigstore Cosign
+        uses: sigstore/cosign-installer@v3.7.0
+
+      - name: Sign SBOM Keylessly with Cosign
+        env:
+          COSIGN_YES: "true"
+        run: |
+          cosign sign-blob \
+            --bundle sbom.cdx.json.bundle \
+            sbom.cdx.json
+
+      - name: Attach Signed SBOM Artifacts to Release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: sbom.cdx.json
+          files: |
+            sbom.cdx.json
+            sbom.cdx.json.bundle
