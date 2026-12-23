@@ -55,3 +55,13 @@ A reference implementation of a connected-device telemetry microservice built wi
 * **Download the SBOM:** Navigate to the [Releases](https://github.com) page and download `sbom.cdx.json` from the latest release assets.
 * **Inspect Vulnerability Scans:** Check the **Security > Code scanning** tab to view automated SARIF vulnerability reports.
 * **Test Private Reporting:** Visit the **Security > Advisories** tab to view the private vulnerability submission workflow defined in [`SECURITY.md`](./SECURITY.md).
+### Verifying SBOM Cryptographic Integrity (Sigstore Cosign)
+Download both `sbom.cdx.json` and `sbom.cdx.json.bundle` from the latest release, then verify the signature against this repository's GitHub Actions OIDC identity:
+
+```bash
+cosign verify-blob \
+  --bundle sbom.cdx.json.bundle \
+  --certificate-identity-regexp="https://github.com.*" \
+  --certificate-oidc-issuer="https://githubusercontent.com" \
+  sbom.cdx.json
+```
